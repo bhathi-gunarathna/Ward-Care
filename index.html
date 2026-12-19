@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ward Communication Assessment</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+ <div class="brand"><span class="brand-icon">✚</span><div><b>WARD CARE</b><small>Communication Assessment</small></div></div>
+ <nav><button class="nav active" data-page="dashboard">▦ Dashboard</button><button class="nav" data-page="new">＋ New Ward Assessment</button><button class="nav" data-page="history">☷ Ward Results</button></nav>
+ <div class="side-foot">Ward quality monitoring</div>
+</aside>
+<main>
+<header class="topbar"><div><div class="eyebrow">WARD QUALITY MONITORING</div><h1 id="pageTitle">Dashboard</h1></div><button class="primary" id="newBtn">＋ New assessment</button></header>
+<section id="dashboardPage" class="page active">
+ <div class="intro"><div><h2>Ward performance overview</h2><p>Each ward assessment is calculated and displayed separately.</p></div><div class="total-box"><small>ALL WARD ASSESSMENTS</small><strong id="wardCount">0</strong><span>saved assessments</span></div></div>
+ <div id="wardDashboard" class="ward-grid"></div>
+ <div class="empty panel" id="dashEmpty">No ward assessments yet. Select “New Ward Assessment” to begin.</div>
+</section>
+<section id="newPage" class="page">
+ <div class="panel form-panel">
+  <div class="section-head"><div><div class="eyebrow">ONE COMPLETE WARD FORM</div><h2>Ward communication assessment</h2><p>Complete all four categories and submit once to calculate the ward result.</p></div><div class="score-chip">100 marks total</div></div>
+  <div class="ward-fields">
+   <label>Ward name *<input id="wardName" placeholder="e.g. Medical Ward 02" required></label>
+   <label>Assessment date *<input id="wardDate" type="date" required></label>
+   <label>Ward Manager / Assessor<input id="assessor" placeholder="Name or staff ID (optional)"></label>
+  </div>
+  <div class="scale"><b>Rating scale:</b><span><strong>1</strong> Needs improvement</span><span><strong>2</strong> Satisfactory</span><span><strong>3</strong> Good</span></div>
+  <div id="categoryForms"></div>
+  <div class="submit-row"><p>Each category is scored out of 25. Overall ward result is out of 100.</p><button class="primary large" id="submitWard">Submit full ward assessment</button></div>
+ </div>
+</section>
+<section id="historyPage" class="page">
+ <div class="panel"><div class="section-head"><div><h2>Ward assessment results</h2><p>Search and review each ward's saved result separately.</p></div><button class="secondary" id="exportBtn">↓ Export CSV</button></div>
+ <div class="filters"><input id="searchWard" placeholder="Search ward name..."><select id="sortWard"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="score">Highest score</option></select></div>
+ <div id="historyList"></div><p id="historyEmpty" class="empty">No saved ward results.</p></div>
+</section>
+<footer>Ward Communication Assessment · Browser-based prototype</footer>
+</main>
+</div>
+<div class="modal-backdrop" id="resultModal" aria-hidden="true"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <button class="close" id="closeModal" aria-label="Close">×</button><div class="modal-kicker">ASSESSMENT COMPLETED</div><h2 id="modalTitle">Ward result</h2><p id="modalMeta" class="modal-meta"></p>
+ <div class="hero-score"><strong id="modalTotal">0</strong><span>/ 100</span><b id="modalPercent">0%</b></div>
+ <div id="modalBreakdown" class="breakdown"></div>
+ <div class="modal-actions"><button class="secondary" id="modalDashboard">Go to dashboard</button><button class="primary" id="modalDone">Done</button></div>
+ </div></div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
